@@ -1,0 +1,34 @@
+---
+import { SHOW_PROJECTS } from "../config";
+const { sideBarActiveItemID } = Astro.props;
+const items = [
+  { id: "home", href: "/", label: "Home" },
+  { id: "cv", href: "/cv", label: "CV" },
+  { id: "blog", href: "/blog/", label: "Blog" },
+  ...(SHOW_PROJECTS ? [{ id: "projects", href: "/projects", label: "Projects" }] : []),
+];
+---
+
+<nav aria-label="Main" class="grow shrink overflow-y-auto">
+  {/* daisyUI highlights the aria-current item; keep the subtle grey highlight
+       with normal text instead of its default inverted (neutral) colours */}
+  <ul class="menu w-full menu-md [--menu-active-bg:var(--color-base-300)] [--menu-active-fg:var(--color-base-content)]">
+    {
+      items.map(({ id, href, label }) => {
+        const active = id === sideBarActiveItemID;
+        return (
+          <li>
+            <a
+              class="py-3 text-base"
+              href={href}
+              aria-current={active ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })
+    }
+    <li><a class="py-3 text-base" href="mailto:kdalkafoukis@gmail.com">Contact</a></li>
+  </ul>
+</nav>

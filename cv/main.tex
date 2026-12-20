@@ -1,0 +1,176 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Medium Length Professional CV
+% LaTeX Template
+% Version 2.0 (8/5/13)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Rishi Shah 
+%
+% Important note:
+% This template requires the resume.cls file to be in the same directory as the
+% .tex file. The resume.cls file provides the resume style used for structuring the
+% document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+\documentclass{resume} % Use the custom resume.cls style
+\usepackage[utf8]{inputenc}
+
+\usepackage{enumitem}
+\usepackage[official]{eurosym}
+\usepackage[none]{hyphenat}
+\usepackage{hyperref}
+\usepackage{url}
+
+\usepackage[left=0.5in,top=0.25in,right=0.5in,bottom=0.25in]{geometry}
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\usepackage{hyperref}
+
+\usepackage{xcolor}
+
+% Tighter list spacing so everything fits on one page
+\setlist[itemize]{topsep=1pt, parsep=0pt, partopsep=0pt, leftmargin=1.1em}
+
+\name{Konstantinos Dalkafoukis}
+% Public version for the website: no street address or phone number.
+% (The full version for job applications lives outside this repo.)
+\address{London, United Kingdom}
+\address{
+    kdalkafoukis@gmail.com
+    \\
+    \href{https://github.com/kdalkafoukis}
+    {\textcolor{blue}{\underline{github.com/kdalkafoukis}}} 
+}
+%------------------------------------------------
+\begin{document}
+    % ---------------------
+    % 	WORK SECTION
+    % ---------------------
+    \begin{rSection}{Work Experience}
+        {\bf Vortexa} (Software Engineer)\hfill {\em January 2025 - Present}
+        {
+            \begin{itemize}[itemsep=0.20mm, parsep=0pt]
+                \item{
+                    Build and operate backend services for an energy and freight data platform, serving large cargo, voyage and geospatial datasets through customer-facing APIs, a Python SDK and the web application, using TypeScript, Elasticsearch, Kafka, Redis and S3.
+                }
+                \item{
+                    Driving the replacement of bespoke TypeScript ETL pipelines with Redpanda Connect, moving batch ingestion from hand-written code to declarative configuration so each dataset scales horizontally on its own and pipeline changes ship without a redeploy.
+                }
+                \item{
+                    Own the reliability and performance of aggregation and query paths in production; services run on Kubernetes on AWS, deploy through Vela, and are instrumented with New Relic and Azure App Insights for tracing and alerting.
+                }
+            \end{itemize}
+        }
+        {\bf Glass Coffee} (Software Engineer - Contractor)\hfill {\em February 2024 - January 2025}
+        {
+            \begin{itemize}[itemsep=0.20mm, parsep=0pt]
+                \item{
+                    Responsible for the technical side of the E-shop and the QR code WebApp linking to detailed product information pages, using React, Firebase RealTime Database and Storage. Created a custom CRM with Okta integration and used Shopify for the E-shop.
+                }
+                \item{
+                    Formulated and executed the company's technology strategy, product management and analytics, applying SEO optimizations.
+                }
+            \end{itemize}
+        }
+        {\bf Bally’s Corporation} (Senior Web Application Developer)\hfill {\em April 2019 - December 2023}
+        {
+            \begin{itemize}[itemsep=0.20mm, parsep=0pt]            
+                \item{
+                    Led the development and maintenance of both frontend and backend systems, enhancing security and scalability for more than 13 ventures, utilizing Express, Node.js, GraphQL, React with SSR, MongoDB and Docker, and introduced optimisations such as static file caching, zipping and bundle size minimisation.
+                }
+                \item{
+                    Implemented a real-time data service using Python, FastAPI and WebSockets with API Gateway.
+                }
+                \item{
+                     Created a caching HTML system that improved load times by up to 10x using Redis Sentinel.
+                }
+                \item{
+                     Built automated performance monitoring using Cypress, Lighthouse, BrowserStack, and Postgres.            
+                }
+                \item{
+                     Migrated our inception space using Terraform, Openstack and automated our release process using Github Actions, Jira Api and Microsoft Teams automated Group Messages.
+                }
+                \item{
+                     Productionised an event-driven multivariate testing platform using Kafka along with AWS Lambda functions, rearchitecturing the system and boosting customer acquisition by 10 to 15\%.             
+                }
+                \item{
+                     Engineered from scratch an image uploader/optimiser web app with Golang and React to optimise the workflow of the Content Editors and improve the speed of our websites.
+                }
+                \item{
+                    Mentored graduate and junior engineers, worked closely with DevOps, Data, Content and Product teams, and promoted agile practices.
+                }
+            \end{itemize}
+        }
+        {\bf Geovation} (Fullstack Developer)\hfill {\em January 2018 - April 2019}
+        {
+            \begin{itemize}[itemsep=0.20mm, parsep=0pt]
+                \item{
+                    Developed MVP projects for start-ups in the accelerator program and contributed to environmental non-profit initiatives, utilising React, PWA, Cordova, Firebase and Cloud Functions.
+                }
+                \item{
+                    Worked on open-source projects such as \href{https://geovation.github.io/4d-changes-demo}
+                    {\textcolor{blue}{\underline{4D Changes Demo}}} incorporating data geo-optimizing techniques and \href{https://github.com/Geovation/photos}
+                    {\textcolor{blue}{\underline{photos}}} utilizing Mapbox for geospatial visualization.
+                }
+            \end{itemize}
+        }
+    \end{rSection}
+
+    % -----------------
+    %     IT Skills
+    % -----------------
+    \begin{rSection}{Technical  Skills}
+    {
+        \begin{itemize}[itemsep=0.20mm, parsep=0pt]
+        \item{
+            Programming Languages: Typescript, JavaScript, Python, Go
+        }
+        \item {
+            Frontend: React, Next.js, SSR, HTML, CSS, Jest, Cypress, Webpack, ESlint
+        }
+        \item{
+            Databases: Elasticsearch, MongoDB, PostgreSQL, Firebase
+        }
+        \item{
+            Backend: Node.js, GraphQL, REST, Websockets, S3, Kafka, Redpanda Connect, Redis
+        }
+        \item{
+            Devops: Linux, AWS, Google Cloud, Kubernetes, Docker, Terraform, Vela, Github Actions, New Relic, Azure App Insights
+        }
+        \item{
+            Also worked with: Rust, C, Java, Scala, AWS Lambda, grpc, Apache Spark, Cassandra, DynamoDB, OpenStack, Jenkins, GoCD, Ansible Tower, SonarQube, Splunk, Dynatrace, Lighthouse, BrowserStack, Cordova
+        }
+        \end{itemize}
+    }
+    \end{rSection}    
+    % ---------------------
+    % 	EDUCATION SECTION
+    % ---------------------
+    \begin{rSection}{Education}
+        {\bf Democritus University of Thrace (Greece)} \hfill {\em October 2024 - Present}
+        {
+            \begin{itemize}[itemsep=0.20mm,parsep=0pt]
+                \item{
+                    MSc, Department of Electrical \& Computer Engineering, with the National Centre for Scientific Research ``Demokritos''. Thesis: Hybrid Classical-Quantum Reinforcement Learning Using Variational Quantum Circuits.
+                }
+            \end{itemize}
+        }
+        {\bf National Technical University of Athens (Greece)} \hfill {\em Dec 2009 - June 2016}
+        {
+            \begin{itemize}[itemsep=0.20mm,parsep=0pt]
+                \item{
+                    Electrical and Computer Engineering Diploma (MEng ECE).
+                    \href{https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/43190/dalkafoukis_bigdata.pdf}
+                    {\textcolor{blue}{\underline{Dissertation}}} in Big Data on cloud data platforms.
+                }
+            \end{itemize}
+        }
+    \end{rSection}
+\end{document}

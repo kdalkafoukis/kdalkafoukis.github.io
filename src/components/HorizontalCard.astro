@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+// headingLevel: 2 when the cards sit directly under the page's h1 (blog list),
+// 3 when they sit under an h2 section (e.g. "Latest from blog" on the home page).
+const { title, img, desc, url, badge, tags, target = "_blank", headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}`;
+const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
+---
+
+<article
+  class="relative rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%] motion-reduce:transition-none motion-reduce:hover:scale-100"
+>
+  <div class="hero-content flex-col md:flex-row">
+    {
+      img && (
+        <Image
+          src={img}
+          width={750}
+          height={422}
+          format="webp"
+          alt=""
+          class="max-w-full md:max-w-[13rem] rounded-lg"
+        />
+      )
+    }
+    <div class="grow w-full">
+      <Heading class="text-xl font-bold">
+        {/* The title link stretches over the whole card (after:inset-0), so the
+            card stays clickable without wrapping the tag links in another link. */}
+        <a href={url} target={target} class="after:absolute after:inset-0">{title}</a>
+        {badge && <span class="badge badge-secondary mx-2">{badge}</span>}
+      </Heading>
+      <p class="py-1">{desc}</p>
+      {
+        tags && (
+          <div class="card-actions justify-end">
+            {tags.map((tag) => (
+              <a href={`${tag_url}/${tag}`} class="badge badge-outline relative z-10">
+                {tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>

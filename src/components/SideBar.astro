@@ -1,0 +1,31 @@
+---
+import SideBarFooter from "./SideBarFooter.astro";
+import SideBarMenu from "./SideBarMenu.astro";
+import { Image } from "astro:assets";
+// Head-and-shoulders crop of the original photo, with EXIF/GPS metadata removed
+import avatar from "../assets/avatar.jpg";
+const { sideBarActiveItemID } = Astro.props;
+---
+
+<div class="drawer-side z-40">
+  <label for="my-drawer" class="drawer-overlay" aria-hidden="true"></label>
+  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+    <div class="w-fit mx-auto mt-5 mb-6">
+      <a href="/" aria-label="Home">
+        <div class="avatar transition ease-in-out hover:scale-[102%] motion-reduce:transition-none motion-reduce:hover:scale-100 block m-auto">
+          <div class="w-[8.5rem] rounded-full">
+            <Image
+              src={avatar}
+              alt="Konstantinos Dalkafoukis"
+              width={272}
+              height={272}
+              loading="eager"
+            />
+          </div>
+        </div>
+      </a>
+    </div>
+    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
+    <SideBarFooter />
+  </aside>
+</div>

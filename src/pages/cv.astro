@@ -1,0 +1,226 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+
+const skills = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go"] },
+  {
+    group: "Frontend",
+    items: ["React", "Next.js", "SSR", "HTML", "CSS", "Jest", "Cypress", "Webpack", "ESLint"],
+  },
+  { group: "Databases", items: ["Elasticsearch", "MongoDB", "PostgreSQL", "Firebase"] },
+  {
+    group: "Backend",
+    items: ["Node.js", "GraphQL", "REST", "WebSockets", "S3", "Kafka", "Redpanda Connect", "Redis"],
+  },
+  {
+    group: "DevOps",
+    items: [
+      "Linux", "AWS", "Google Cloud", "Kubernetes", "Docker", "Terraform", "Vela",
+      "GitHub Actions", "New Relic", "Azure App Insights",
+    ],
+  },
+  {
+    group: "Also worked with",
+    items: [
+      "Rust", "C", "Java", "Scala", "AWS Lambda", "gRPC", "Apache Spark", "Cassandra",
+      "DynamoDB", "OpenStack", "Jenkins", "GoCD", "Ansible Tower", "SonarQube", "Splunk",
+      "Dynatrace", "Lighthouse", "BrowserStack", "Cordova",
+    ],
+  },
+];
+---
+
+<BaseLayout title="CV" sideBarActiveItemID="cv">
+  <h1 class="sr-only">CV of Konstantinos Dalkafoukis</h1>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <h2 class="text-3xl font-bold">Profile</h2>
+    <a class="btn btn-outline btn-sm" href="/cv.pdf" target="_blank">Download CV (PDF)</a>
+  </div>
+
+  <div class="mb-10 text-justify">
+    <p>
+      Software engineer with a background in Electrical and Computer Engineering
+      from the National Technical University of Athens (NTUA), currently pursuing
+      a master's in Quantum Computing and Quantum Technologies at the Democritus
+      University of Thrace (DUTH). Passionate about quantum computing,
+      mathematics and software engineering.
+    </p>
+    <p class="mt-3">
+      Business is a second passion, with experience working with large
+      businesses as well as startups.
+    </p>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Education</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="MSc in Quantum Computing and Quantum Technologies"
+      subtitle="2024 to present at Democritus University of Thrace (DUTH), Xanthi, Greece"
+    >
+      Master's programme covering quantum mechanics, quantum
+      computing and quantum technologies, including hands-on work with real
+      quantum computers via IBM Quantum.
+      <br />
+      <span class="font-semibold">Thesis:</span> Hybrid Classical-Quantum
+      Reinforcement Learning using Variational Quantum Circuits.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Diploma in Electrical and Computer Engineering"
+      subtitle="2009 to 2016 at National Technical University of Athens (NTUA), Athens, Greece"
+    >
+      Five-year engineering diploma (integrated MEng) from the School of
+      Electrical and Computer Engineering.
+      <br />
+      <span class="font-semibold">Thesis:</span>
+      <a
+        href="https://dspace.lib.ntua.gr/xmlui/handle/123456789/43190"
+        target="_blank"
+        class="underline"
+        >Service-oriented platform for the collection and analysis of
+        large-scale data in cloud computing environments</a
+      >.
+    </TimeLineElement>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Experience</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="Software Engineer at Vortexa"
+      subtitle="From January 2025 to present at Vortexa, London, United Kingdom"
+    >
+      <ul class="list-disc ml-5 grid gap-1">
+        <li>
+          Build and operate backend services for an energy and freight data
+          platform, serving large cargo, voyage and geospatial datasets through
+          customer-facing APIs, a Python SDK and the web application, using
+          TypeScript, Elasticsearch, Kafka, Redis and S3.
+        </li>
+        <li>
+          Driving the replacement of bespoke TypeScript ETL pipelines with
+          Redpanda Connect, moving batch ingestion from hand-written code to
+          declarative configuration so each dataset scales horizontally on its
+          own and pipeline changes ship without a redeploy.
+        </li>
+        <li>
+          Own the reliability and performance of aggregation and query paths in
+          production; services run on Kubernetes on AWS, deploy through Vela, and
+          are instrumented with New Relic and Azure App Insights for tracing and
+          alerting.
+        </li>
+      </ul>
+    </TimeLineElement>
+    <TimeLineElement
+      title="Software Engineer (Contractor) at Glass Coffee"
+      subtitle="From February 2024 to January 2025"
+    >
+      <ul class="list-disc ml-5 grid gap-1">
+        <li>
+          Responsible for the technical side of the e-shop and the QR code web
+          app linking to detailed product information pages, using React,
+          Firebase Realtime Database and Storage. Created a custom CRM with Okta
+          integration and used Shopify for the e-shop.
+        </li>
+        <li>
+          Formulated and executed the company's technology strategy, product
+          management and analytics, applying SEO optimizations.
+        </li>
+      </ul>
+    </TimeLineElement>
+    <TimeLineElement
+      title="Senior Web Application Developer at Bally's Corporation"
+      subtitle="From April 2019 to December 2023"
+    >
+      <ul class="list-disc ml-5 grid gap-1">
+        <li>
+          Led the development and maintenance of both frontend and backend
+          systems, enhancing security and scalability for more than 13 ventures,
+          utilizing Express, Node.js, GraphQL, React with SSR, MongoDB and Docker,
+          and introduced optimisations such as static file caching, zipping and
+          bundle size minimisation.
+        </li>
+        <li>
+          Implemented a real-time data service using Python, FastAPI and
+          WebSockets with API Gateway.
+        </li>
+        <li>
+          Created a caching HTML system that improved load times by up to 10x
+          using Redis Sentinel.
+        </li>
+        <li>
+          Built automated performance monitoring using Cypress, Lighthouse,
+          BrowserStack and Postgres.
+        </li>
+        <li>
+          Migrated our inception space using Terraform and OpenStack, and
+          automated our release process using GitHub Actions, the Jira API and
+          automated Microsoft Teams group messages.
+        </li>
+        <li>
+          Productionised an event-driven multivariate testing platform using
+          Kafka along with AWS Lambda functions, re-architecting the system and
+          boosting customer acquisition by 10 to 15%.
+        </li>
+        <li>
+          Engineered from scratch an image uploader/optimiser web app with Golang
+          and React to optimise the workflow of the content editors and improve
+          the speed of our websites.
+        </li>
+        <li>
+          Mentored graduate and junior engineers, worked closely with DevOps,
+          Data, Content and Product teams, and promoted agile practices.
+        </li>
+      </ul>
+    </TimeLineElement>
+    <TimeLineElement
+      title="Fullstack Developer at Geovation"
+      subtitle="From January 2018 to April 2019"
+    >
+      <ul class="list-disc ml-5 grid gap-1">
+        <li>
+          Developed MVP projects for start-ups in the accelerator program and
+          contributed to environmental non-profit initiatives, utilising React,
+          PWA, Cordova, Firebase and Cloud Functions.
+        </li>
+        <li>
+          Worked on open-source projects such as
+          <a
+            href="https://geovation.github.io/4d-changes-demo"
+            target="_blank"
+            class="underline">4D Changes Demo</a
+          >, incorporating data geo-optimizing techniques, and
+          <a
+            href="https://github.com/Geovation/photos"
+            target="_blank"
+            class="underline">photos</a
+          >, utilizing Mapbox for geospatial visualization.
+        </li>
+      </ul>
+    </TimeLineElement>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Skills</h2>
+  </div>
+
+  <div class="grid gap-5">
+    {
+      skills.map(({ group, items }) => (
+        <div>
+          <h3 class="font-semibold mb-2">{group}</h3>
+          <div class="flex flex-wrap gap-2">
+            {items.map((skill) => (
+              <span class="badge badge-outline">{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</BaseLayout>

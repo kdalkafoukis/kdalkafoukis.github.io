@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+/* Light "lofi" theme by default; "black" when the visitor's system is in dark mode */
+@plugin "daisyui" {
+  themes: lofi --default, black --prefersdark;
+  logs: false;
+}
+
+.time-line-container>div:last-child .education__time>.education__line {
+    display: none;
+}
+
+/* Figures in posts are drawn for a white page. Keep them on white in dark mode too,
+   otherwise transparent ones (black lines, no background) vanish on the dark theme. */
+.prose img {
+    background-color: white;
+    border-radius: 0.375rem;
+}
+
+/* Let wide display equations scroll sideways on small screens */
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* "Skip to content": hidden until it receives keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-base-content);
+  color: var(--color-base-100);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
