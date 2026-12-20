@@ -5,21 +5,25 @@ import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
 import "katex/dist/katex.min.css";
 
-export interface Props extends BlogSchema {}
+// Used for blog posts and for project pages, which have no date or tags.
+export interface Props extends Omit<BlogSchema, "pubDate"> {
+  pubDate?: Date;
+  sideBarActiveItemID?: string;
+}
 
-const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], sideBarActiveItemID } = Astro.props;
 dayjs.extend(localizedFormat);
 const displayDate = dayjs(pubDate).format("ll")
 import { Image } from "astro:assets";
 ---
 
-<BaseLayout title={title} description={description} image={heroImage} ogType="article">
+<BaseLayout title={title} description={description} image={heroImage} ogType="article" sideBarActiveItemID={sideBarActiveItemID}>
   <div class="md:flex md:justify-center">
     <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt="" class="w-full mb-6" />}
+      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt="" loading="eager" fetchpriority="high" class="w-full mb-6" />}
       <h1 class="title my-2 text-4xl font-bold">{title}</h1>
       {pubDate && <time datetime={dayjs(pubDate).format("YYYY-MM-DD")}>{displayDate}</time>}
-      <br />
+      {pubDate && <br />}
       {badge && <div class="badge badge-secondary my-1">{badge}</div>}
       {
         tags &&

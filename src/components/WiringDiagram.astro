@@ -1,0 +1,296 @@
+---
+// Wiring diagram for the plant watering project (src/content/projects/plant-watering.mdx).
+// Drawn as inline SVG so it follows the light/dark theme and its text stays readable.
+// It shows every pin and terminal, so a reader can wire their own from it; the table in
+// Step 4 of the guide lists the same connections and must stay in step with it.
+---
+
+<figure class="not-prose my-8">
+  <div
+    class="overflow-x-auto"
+    tabindex="0"
+    role="region"
+    aria-label="Wiring diagram, scrolls sideways on small screens"
+  >
+    <svg
+      viewBox="0 0 960 710"
+      class="w-full min-w-[740px]"
+      role="img"
+      aria-labelledby="wiring-title wiring-desc"
+    >
+      <title id="wiring-title">Wiring diagram for the plant watering system</title>
+      <desc id="wiring-desc">
+        My laptop reaches the Raspberry Pi over Wi-Fi. Two USB cables come from the Raspberry
+        Pi's USB-A ports. One goes to the Arduino's USB-C port: it carries the serial commands
+        and powers the Arduino. The other powers the breadboard power module, which is set to 5V
+        and puts 5V and ground on the breadboard's +5V and GND rails. The Arduino's pin 7 goes to
+        the relay module's IN1, and pin 8 to IN2. The relay module's VCC goes to the +5V rail and
+        its GND to the GND rail. The +5V rail goes to the COM terminals of relay 1 and relay 2.
+        Relay 1's NO terminal goes to pump 1's plus, and relay 2's NO to pump 2's plus. Both
+        pumps' minus go to the GND rail. The NC terminals and the inputs IN3 and IN4 are not
+        used. A dashed wire from the Arduino's GND to the ground wire is needed only if the
+        breadboard is not powered by the Pi. Each pump pushes water through a clear tube to
+        its own plant.
+      </desc>
+
+      <!-- Boxes and their labels -->
+      <rect class="box" x="70" y="20" width="220" height="100" rx="10" />
+      <text class="t b" x="180" y="60" text-anchor="middle">Raspberry Pi 4</text>
+      <text class="t s" x="180" y="88" text-anchor="middle">Python, arduino-cli</text>
+
+      <rect class="box" x="380" y="36" width="200" height="68" rx="10" />
+      <text class="t b" x="480" y="66" text-anchor="middle">My laptop</text>
+      <text class="t s" x="480" y="90" text-anchor="middle">SSH into the Pi</text>
+
+      <rect class="box" x="70" y="214" width="220" height="156" rx="10" />
+      <text class="t b" x="86" y="246">Arduino</text>
+      <text class="t s" x="86" y="270">UNO R4 WiFi</text>
+      <text class="t" x="276" y="296" text-anchor="end">GND</text>
+      <text class="t" x="276" y="320" text-anchor="end">pin 7</text>
+      <text class="t" x="276" y="344" text-anchor="end">pin 8</text>
+
+      <rect class="box" x="370" y="214" width="240" height="290" rx="10" />
+      <text class="t b" x="490" y="244" text-anchor="middle">Relay module</text>
+      <text class="t s" x="490" y="268" text-anchor="middle">4-channel, 5V</text>
+      <text class="t" x="384" y="296">GND</text>
+      <text class="t" x="384" y="320">IN1</text>
+      <text class="t" x="384" y="344">IN2</text>
+      <text class="t muted" x="384" y="368">IN3</text>
+      <text class="t muted" x="384" y="392">IN4</text>
+      <text class="t" x="384" y="416">VCC</text>
+      <text class="t s b" x="540" y="344" text-anchor="end">Relay 1</text>
+      <text class="t" x="596" y="320" text-anchor="end">NO</text>
+      <text class="t" x="596" y="344" text-anchor="end">COM</text>
+      <text class="t muted" x="596" y="368" text-anchor="end">NC</text>
+      <text class="t s b" x="540" y="440" text-anchor="end">Relay 2</text>
+      <text class="t" x="596" y="416" text-anchor="end">NO</text>
+      <text class="t" x="596" y="440" text-anchor="end">COM</text>
+      <text class="t muted" x="596" y="464" text-anchor="end">NC</text>
+      <text class="t s" x="490" y="490" text-anchor="middle">Keep the JD-VCC jumper on</text>
+
+      <rect class="box" x="70" y="556" width="220" height="110" rx="10" />
+      <text class="t b" x="86" y="588">Breadboard</text>
+      <text class="t b" x="86" y="610">power module</text>
+      <text class="t s" x="86" y="646">set to 5V</text>
+      <text class="t" x="276" y="606" text-anchor="end">5V</text>
+      <text class="t" x="276" y="646" text-anchor="end">GND</text>
+
+      <rect class="box" x="680" y="290" width="120" height="96" rx="10" />
+      <text class="t b" x="748" y="322" text-anchor="middle">Pump 1</text>
+      <text class="t s" x="744" y="346" text-anchor="middle">in the water</text>
+      <text class="t b" x="690" y="320">+</text>
+      <text class="t b" x="770" y="378" text-anchor="middle">−</text>
+
+      <rect class="box" x="820" y="290" width="120" height="96" rx="10" />
+      <text class="t b" x="880" y="322" text-anchor="middle">Pump 2</text>
+      <text class="t s" x="880" y="346" text-anchor="middle">in the water</text>
+      <text class="t b" x="850" y="378" text-anchor="middle">+</text>
+      <text class="t b" x="910" y="378" text-anchor="middle">−</text>
+
+      <rect class="box" x="680" y="140" width="120" height="56" rx="10" />
+      <text class="t b" x="740" y="174" text-anchor="middle">Plant 1</text>
+      <rect class="box" x="820" y="140" width="120" height="56" rx="10" />
+      <text class="t b" x="880" y="174" text-anchor="middle">Plant 2</text>
+
+      <!-- Wi-Fi between the laptop and the Pi -->
+      <line class="w wifi" x1="290" y1="70" x2="380" y2="70" />
+      <text class="t s" x="335" y="60" text-anchor="middle">Wi-Fi</text>
+
+      <!-- USB cable from the Pi to the Arduino -->
+      <line class="w usb" x1="180" y1="120" x2="180" y2="214" />
+      <text class="t b" x="196" y="152">USB cable</text>
+      <text class="t s" x="196" y="174">USB-A to USB-C</text>
+      <text class="t s" x="196" y="196">commands + power</text>
+
+      <!-- USB cable from the Pi to the breadboard power module -->
+      <polyline class="w usb" points="70,100 36,100 36,611 70,611" />
+      <text class="t b" x="48" y="440">USB cable</text>
+      <text class="t s" x="48" y="462">power for the</text>
+      <text class="t s" x="48" y="484">breadboard</text>
+
+      <!-- Breadboard rails -->
+      <line class="w pwr" x1="290" y1="600" x2="940" y2="600" />
+      <line class="w gnd" x1="290" y1="640" x2="940" y2="640" />
+      <text class="t s b" x="420" y="592">+5V rail</text>
+      <text class="t s b" x="420" y="632">GND rail</text>
+
+      <!-- Gaps in the +5V rail where ground wires cross it -->
+      <line class="halo" x1="318" y1="586" x2="318" y2="614" />
+      <line class="halo" x1="770" y1="586" x2="770" y2="614" />
+      <line class="halo" x1="910" y1="586" x2="910" y2="614" />
+
+      <!-- Relay module power: GND and VCC from the rails -->
+      <polyline class="w gnd" points="370,290 318,290 318,640" />
+      <circle class="dot gnd-f" cx="318" cy="640" r="5" />
+      <polyline class="w pwr" points="370,410 342,410 342,600" />
+      <circle class="dot pwr-f" cx="342" cy="600" r="5" />
+
+      <!-- Optional ground from the Arduino, joining the relay module's GND wire -->
+      <line class="w gnd opt" x1="290" y1="290" x2="318" y2="290" />
+      <circle class="dot gnd-f" cx="318" cy="290" r="5" />
+
+      <!-- Control signals: pin 7 to IN1, pin 8 to IN2 (they cross the GND wire) -->
+      <line class="halo" x1="304" y1="314" x2="332" y2="314" />
+      <line class="halo" x1="304" y1="338" x2="332" y2="338" />
+      <line class="w sig" x1="290" y1="314" x2="370" y2="314" />
+      <line class="w sig" x1="290" y1="338" x2="370" y2="338" />
+
+      <!-- +5V to both relays' COM -->
+      <polyline class="w pwr" points="610,338 640,338 640,600" />
+      <line class="w pwr" x1="610" y1="434" x2="640" y2="434" />
+      <circle class="dot pwr-f" cx="640" cy="434" r="5" />
+      <circle class="dot pwr-f" cx="640" cy="600" r="5" />
+
+      <!-- Relay 1 NO to pump 1 + -->
+      <line class="w sw" x1="610" y1="314" x2="680" y2="314" />
+
+      <!-- Relay 2 NO to pump 2 + (crosses the COM wire) -->
+      <line class="halo" x1="626" y1="410" x2="654" y2="410" />
+      <polyline class="w sw" points="610,410 850,410 850,386" />
+
+      <!-- Pumps' minus to the GND rail (pump 1's crosses relay 2's wire) -->
+      <line class="halo" x1="770" y1="396" x2="770" y2="424" />
+      <line class="w gnd" x1="770" y1="386" x2="770" y2="640" />
+      <circle class="dot gnd-f" cx="770" cy="640" r="5" />
+      <line class="w gnd" x1="910" y1="386" x2="910" y2="640" />
+      <circle class="dot gnd-f" cx="910" cy="640" r="5" />
+
+      <!-- Water from each pump to its plant -->
+      <line class="w water" x1="740" y1="290" x2="740" y2="208" />
+      <polygon class="water-f" points="740,198 731,214 749,214" />
+      <line class="w water" x1="880" y1="290" x2="880" y2="208" />
+      <polygon class="water-f" points="880,198 871,214 889,214" />
+      <text class="t s" x="810" y="240" text-anchor="middle">water through</text>
+      <text class="t s" x="810" y="262" text-anchor="middle">clear tubes</text>
+
+      <!-- Pins and terminals -->
+      <g class="pin">
+        <circle cx="290" cy="290" r="4" /><circle cx="290" cy="314" r="4" />
+        <circle cx="290" cy="338" r="4" />
+        <circle cx="370" cy="290" r="4" /><circle cx="370" cy="314" r="4" />
+        <circle cx="370" cy="338" r="4" /><circle cx="370" cy="362" r="4" />
+        <circle cx="370" cy="386" r="4" /><circle cx="370" cy="410" r="4" />
+        <circle cx="610" cy="314" r="4" /><circle cx="610" cy="338" r="4" />
+        <circle cx="610" cy="362" r="4" /><circle cx="610" cy="410" r="4" />
+        <circle cx="610" cy="434" r="4" /><circle cx="610" cy="458" r="4" />
+        <circle cx="680" cy="314" r="4" /><circle cx="770" cy="386" r="4" />
+        <circle cx="850" cy="386" r="4" /><circle cx="910" cy="386" r="4" />
+        <circle cx="290" cy="600" r="4" /><circle cx="290" cy="640" r="4" />
+      </g>
+
+      <!-- Legend -->
+      <g class="legend">
+        <line class="w pwr" x1="70" y1="690" x2="100" y2="690" />
+        <text class="t s" x="108" y="696">5V power</text>
+        <line class="w sw" x1="202" y1="690" x2="232" y2="690" />
+        <text class="t s" x="240" y="696">Switched 5V</text>
+        <line class="w gnd" x1="356" y1="690" x2="386" y2="690" />
+        <text class="t s" x="394" y="696">Ground</text>
+        <line class="w gnd opt" x1="474" y1="690" x2="504" y2="690" />
+        <text class="t s" x="512" y="696">Optional ground</text>
+        <line class="w sig" x1="661" y1="690" x2="691" y2="690" />
+        <text class="t s" x="699" y="696">Control signal</text>
+        <line class="w water" x1="835" y1="690" x2="865" y2="690" />
+        <text class="t s" x="873" y="696">Water</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="mt-2 text-center text-sm">
+    How to wire it. Each relay switches one pump's + wire. The dashed ground is only needed if
+    the breadboard isn't powered by the Pi (see Step 4).
+  </figcaption>
+</figure>
+
+<style>
+  svg {
+    --wire-power: #dc2626;
+    --wire-switched: #9333ea;
+    --wire-ground: #6b7280;
+    --wire-signal: #c2410c;
+    --wire-water: #0369a1;
+    font-family: inherit;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --wire-power: #f87171;
+      --wire-switched: #c084fc;
+      --wire-ground: #9ca3af;
+      --wire-signal: #fb923c;
+      --wire-water: #38bdf8;
+    }
+  }
+  .box {
+    fill: var(--color-base-200);
+    stroke: var(--color-base-content);
+    stroke-width: 1.5;
+  }
+  .t {
+    fill: var(--color-base-content);
+    font-size: 18px;
+  }
+  .b {
+    font-weight: 700;
+  }
+  .s {
+    font-size: 16px;
+  }
+  /* Pins and terminals that stay unconnected. */
+  .muted {
+    opacity: 0.75;
+  }
+  .w {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .usb {
+    stroke: var(--color-base-content);
+    stroke-width: 7;
+  }
+  .wifi {
+    stroke: var(--color-base-content);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+  }
+  .pwr {
+    stroke: var(--wire-power);
+  }
+  /* +5V that only reaches a pump while its relay is on. */
+  .sw {
+    stroke: var(--wire-switched);
+  }
+  .gnd {
+    stroke: var(--wire-ground);
+  }
+  .opt {
+    stroke-dasharray: 5 4;
+    stroke-linecap: butt;
+  }
+  .sig {
+    stroke: var(--wire-signal);
+  }
+  .water {
+    stroke: var(--wire-water);
+    stroke-width: 6;
+  }
+  .water-f {
+    fill: var(--wire-water);
+  }
+  .pwr-f {
+    fill: var(--wire-power);
+  }
+  .gnd-f {
+    fill: var(--wire-ground);
+  }
+  /* Where a wire crosses another without connecting, cut a gap in the one underneath. */
+  .halo {
+    stroke: var(--color-base-100);
+    stroke-width: 12;
+  }
+  .pin circle {
+    fill: var(--color-base-100);
+    stroke: var(--color-base-content);
+    stroke-width: 1.5;
+  }
+</style>

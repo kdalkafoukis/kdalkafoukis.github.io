@@ -18,10 +18,14 @@ bun run preview  # preview the production build locally
 ## Editing content
 
 - **CV / home** — edit the pages in `src/pages/` (`index.astro`, `cv.astro`).
-- **Projects (hidden for now)** — the page is kept as `src/pages/_projects.astro`
-  (Astro doesn't build files starting with `_`). To show it again, rename it to
-  `projects.astro` and set `SHOW_PROJECTS = true` in `src/config.ts`, which also
-  brings back the menu link and the "Featured projects" section on the home page.
+- **Projects** — one Markdown file per project in `src/content/projects/`, with
+  `title`, `description` and an optional `heroImage` (and `order` to change the
+  listing order). Use `.mdx` instead of `.md` to put components in the page, as
+  the plant watering project does with its wiring diagram
+  (`src/components/WiringDiagram.astro`). Each becomes a page at `/projects/<file name>/` and a card on
+  the Projects page and in "Featured projects" on the home page. Projects are not
+  blog posts: they stay out of the blog list and the RSS feed. Set
+  `SHOW_PROJECTS = false` in `src/config.ts` to hide them and the menu link.
 - **Personal details** — name and description live in `src/config.ts`; the
   sidebar photo is `src/assets/avatar.jpg`; nav links and social links live in
   `src/components/`.

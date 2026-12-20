@@ -1,0 +1,277 @@
+---
+title: "Plant watering system"
+description: "A Raspberry Pi, an Arduino, a relay and two mini pumps that watered my plants on a schedule while I was on holiday, with a step-by-step guide to building one."
+heroImage: "/images/watering/watering-top.jpg"
+---
+
+import WiringDiagram from "../../components/WiringDiagram.astro";
+
+I built this before going on holiday for more than two weeks, so my plants would get water while I was away. It worked. This guide shows how to build one yourself, step by step.
+
+<img src="/images/watering/watering-side.webp" alt="The finished setup: the electronics in a shoebox, two pumps in a pot of water, and tubes running to the plants" width="1400" height="1027" loading="lazy" decoding="async" />
+
+## How it works
+
+Two small pumps sit in a pot of water, and a clear tube runs from each pump to a plant. Each pump has its own relay, a switch that the Arduino turns on and off. When it's time to water, the Arduino switches a pump's relay on, the pump pushes water to its plant, and then the Arduino switches the relay off again.
+
+The Raspberry Pi is the brain around it. It powers the Arduino and the breadboard over two USB cables, tells the Arduino when to water, and is how I reach the whole system over Wi-Fi.
+
+<WiringDiagram />
+
+## Why a Raspberry Pi and an Arduino?
+
+Each board is good at a different job:
+
+- **The Arduino talks to the hardware.** It switches pins on and off reliably, and its pins work at 5V, like the relay module. The Raspberry Pi's pins work at 3.3V, and many 5V relay modules don't work reliably from them. The Arduino also has analog inputs for sensors such as soil moisture sensors. The Raspberry Pi has none, so it would need an extra chip (an ADC such as the MCP3008) to read them.
+- **The Raspberry Pi is a small Linux computer.** It runs Python, stays on my Wi-Fi, and I can log in to it from my laptop. It also compiles and uploads new code to the Arduino with `arduino-cli`, so I never have to unplug the Arduino and connect it to my laptop.
+
+They talk to each other over a USB cable using serial, and the same cable powers the Arduino.
+
+## What you need
+
+Similar parts work too. After each part is the one I used.
+
+- **Raspberry Pi 4**, with a microSD card, a case and a power supply. Mine is the 8GB model, with a SanDisk Ultra 32 GB card, the official red and white case and the official USB-C power supply. Any Raspberry Pi 4 is enough for this.
+- **[Arduino UNO R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/)** (ABX00087)
+- **5V relay module with optocouplers.** I used a Yizhet 5V 4-channel module: two channels for the two pumps, and room for two more.
+- **Mini submersible water pumps (3–5V)**, one for each plant, and clear tubing that fits them. I used two pumps from an AOICRIE 4-pack of DC 3–5V pumps, which comes with 4 m of silicone tubing.
+- **A breadboard and a 5V breadboard power module that takes USB power.** I used the UMTMedia MB-102 breadboard kit, which comes with an MB102 power module and jumper wires.
+- **Jumper wires and crocodile clips.** I used ELEGOO Dupont jumper wires (male to male, male to female and female to female), and crocodile clips with leads to connect the pumps' thin wires.
+- **Two USB cables from the Pi:** one to the Arduino's USB-C port, and one to the power module's USB-A socket. I used braided USB-C cables, with BASESAILOR USB-C to USB-A adapters for the USB-A ends.
+- **A container for the water**, and a box to keep the electronics dry (mine was a shoebox)
+- **Optional:** a multimeter to check the wiring and the relay (mine is an ULTRICS), and a small screwdriver for the relay's screw terminals
+
+## Step 1: Set up the Raspberry Pi
+
+1. Install Raspberry Pi OS on the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/). In its settings, add your Wi-Fi network and turn on SSH, so you can set the Pi up without a screen or keyboard.
+2. Put the card in the Pi, power it on, and log in from your laptop:
+
+```bash
+ssh <your-user>@<your-pi-name>.local
+```
+
+## Step 2: Install arduino-cli on the Pi
+
+[`arduino-cli`](https://arduino.github.io/arduino-cli/latest/) lets the Pi compile code and upload it to the Arduino from the command line. Install it in your home folder, then add support for the UNO R4 boards:
+
+```bash
+cd ~
+curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+export PATH="$HOME/bin:$PATH"
+
+arduino-cli config init
+arduino-cli core update-index
+arduino-cli core install arduino:renesas_uno
+
+# On Raspberry Pi OS, uploading to the UNO R4 also needed this library
+sudo apt install libfl2
+```
+
+The script puts `arduino-cli` in `~/bin`. The `export` line lets this session find it, and Raspberry Pi OS adds `~/bin` to your PATH by itself the next time you log in.
+
+Plug the Arduino into the Pi and check that it's found. It usually shows up as `/dev/ttyACM0`:
+
+```bash
+arduino-cli board list
+```
+
+## Step 3: Program the Arduino
+
+The Arduino listens on the serial port for commands such as `on 1` or `off 2`, and switches that pump's relay. Pin 7 drives pump 1's relay, and pin 8 drives pump 2's.
+
+```bash
+arduino-cli sketch new MyFirstSketch
+```
+
+Put this in `MyFirstSketch/MyFirstSketch.ino`:
+
+```cpp
+// Each pump has its own relay: pump 1's relay is on pin 7, pump 2's on pin 8.
+const int PUMPS = 2;
+const int PUMP_PINS[PUMPS] = {7, 8};
+
+// Many relay modules switch on when their input is LOW.
+// If yours switches on with HIGH, swap LOW and HIGH here.
+#define RELAY_ON LOW
+#define RELAY_OFF HIGH
+
+void setup() {
+  Serial.begin(9600);
+  for (int i = 0; i < PUMPS; i++) {
+    pinMode(PUMP_PINS[i], OUTPUT);
+    digitalWrite(PUMP_PINS[i], RELAY_OFF);  // start with the pumps off
+  }
+}
+
+// Commands look like "on 1" (turn pump 1 on) or "off 2" (turn pump 2 off).
+void loop() {
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    bool turnOn = command.startsWith("on ");
+    bool turnOff = command.startsWith("off ");
+    int pump = command.substring(command.indexOf(' ') + 1).toInt();
+
+    if ((turnOn || turnOff) && pump >= 1 && pump <= PUMPS) {
+      digitalWrite(PUMP_PINS[pump - 1], turnOn ? RELAY_ON : RELAY_OFF);
+      Serial.println("Pump " + String(pump) + (turnOn ? " on" : " off"));
+    } else {
+      Serial.println("Invalid command");
+    }
+  }
+}
+```
+
+Then compile it and upload it to the Arduino:
+
+```bash
+arduino-cli compile --fqbn arduino:renesas_uno:unor4wifi MyFirstSketch
+arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:renesas_uno:unor4wifi MyFirstSketch
+```
+
+## Step 4: Wire the relay and the pumps
+
+Unplug everything before you wire it, and follow the diagram in [How it works](#how-it-works). I learned how relay modules work, and how to wire one, from Brad Henson's video [Connecting a Relay Module to a Microcontroller](https://www.youtube.com/watch?v=FWvEEtrTGRQ). Watch it before you start.
+
+Each pump gets its own relay, so each plant can get a different amount of water, and the pumps can run one at a time. That matters here because everything runs from the Pi's USB ports, which can supply 1.2 A in total on a Raspberry Pi 4.
+
+1. **Power:** put the breadboard power module on the breadboard, set it to 5V (most have a jumper for 3.3V or 5V on each side), and plug it into a USB port on the Pi. Its 5V and ground now run along the breadboard's rails.
+2. **Relay module power:** connect the relay module's VCC pin to the +5V rail and its GND pin to the GND rail. If it has a jumper between VCC and JD-VCC, leave it on.
+3. **Arduino to relay module:** connect the Arduino's pin 7 to IN1 and pin 8 to IN2.
+4. **Relays to pumps:** each relay works like a light switch in one pump's + wire. Connect the +5V rail to the COM terminal of relay 1 and of relay 2. Connect relay 1's NO terminal to pump 1's +, and relay 2's NO to pump 2's +. Then connect both pumps' − to the GND rail. NO means "normally open": the pump stays off until its relay switches on. Leave the NC terminals empty.
+
+Every connection, in one place:
+
+| From | To |
+| --- | --- |
+| Raspberry Pi, USB-A port | Arduino, USB-C port |
+| Raspberry Pi, USB-A port | Breadboard power module, USB input |
+| Arduino pin 7 | Relay module IN1 |
+| Arduino pin 8 | Relay module IN2 |
+| Relay module VCC | +5V rail |
+| Relay module GND | GND rail |
+| +5V rail | COM of relay 1 and of relay 2 |
+| Relay 1 NO | Pump 1 + (usually the red wire) |
+| Relay 2 NO | Pump 2 + |
+| Pump 1 − and pump 2 − (usually black) | GND rail |
+| Arduino GND, only if the breadboard isn't powered by the Pi | GND rail |
+
+The relay module's inputs only work if the Arduino and the relay module share a ground. Here they do: both get their power from the Pi's USB ports. If you power the breadboard some other way, such as from a phone charger, also connect one of the Arduino's GND pins to the GND rail (the dashed wire in the diagram).
+
+Each relay clicks, and its LED lights, when it switches on. If a pump runs when you send `off` (Step 5), your relay module switches on with HIGH: swap `LOW` and `HIGH` at the top of the sketch and upload it again.
+
+You could instead wire a pump to NC and swap which signal turns it on. That works too, but then the pump runs whenever its relay is off, for example while the Arduino starts up or while you upload a new sketch. With NO, a pump only runs when the Arduino switches it on, which is what you want while you're away.
+
+Put the pumps in the water and run a tube from each pump to its plant.
+
+## Step 5: Control the Arduino from the Pi
+
+Now the Pi can send commands to the Arduino over the USB cable. Set up Python in your home folder on the Pi:
+
+```bash
+cd ~
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install flask pyserial
+```
+
+This small server takes a command over HTTP and passes it on to the Arduino. Save it as `server.py`:
+
+```python
+from flask import Flask, request, jsonify
+import serial
+
+app = Flask(__name__)
+
+ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)
+ser.reset_input_buffer()
+
+@app.route('/control_pin', methods=['POST'])
+def control_pin():
+    data = request.json
+
+    if 'command' in data:
+        command = data['command'] + '\n'
+
+        # Send the command to the Arduino
+        ser.write(command.encode('utf-8'))
+
+        # Read and return the Arduino's response
+        line = ser.readline().decode('utf-8').rstrip()
+        return jsonify({"response": line})
+    else:
+        return jsonify({"error": "Invalid request"}), 400
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+```
+
+With the venv still active, start it with `python server.py`. Then test it from your laptop. Pump 1 should start, and stop when you send `off 1`:
+
+```bash
+curl -X POST http://<your-pi-name>.local:5000/control_pin \
+  -H 'Content-Type: application/json' -d '{"command": "on 1"}'
+```
+
+## Step 6: Control it from anywhere (optional)
+
+At first I made it controllable from anywhere, using AWS. The Pi sits behind my home router, so it can't receive requests from the internet. Instead, the Pi opens a WebSocket connection to AWS and waits. A web page sends the command to AWS, which passes it down the WebSocket to the Pi, and the Pi sends it on to the Arduino.
+
+**Web page → AWS → (WebSocket) → Raspberry Pi → Arduino**
+
+## Step 7: Water on a schedule
+
+In the end I preferred watering on a schedule. It's simpler, it's cheaper because there's no cloud server to keep running, and the plants get their water on time without anyone pressing a button.
+
+The schedule replaces the server from Step 5, so stop the server first with Ctrl+C. Two programs that use the Arduino's serial port at the same time get in each other's way.
+
+Save this as `water.py` in your home folder. It runs the pumps one at a time, each for the number of seconds you set:
+
+```python
+import time
+import serial
+
+# How many seconds each pump runs. Change these to suit your plants.
+SECONDS = {1: 10, 2: 10}
+
+with serial.Serial('/dev/ttyACM0', 9600, timeout=1) as ser:
+    time.sleep(2)  # give the Arduino time to start, in case opening the port restarted it
+    ser.reset_input_buffer()
+
+    for pump, seconds in SECONDS.items():
+        ser.write(f'on {pump}\n'.encode())
+        print(ser.readline().decode().strip())
+        try:
+            time.sleep(seconds)
+        finally:
+            # Switch the pump off, even if the script is stopped early
+            ser.write(f'off {pump}\n'.encode())
+            print(ser.readline().decode().strip())
+```
+
+Run it once to check that both pumps start and stop:
+
+```bash
+~/venv/bin/python ~/water.py
+```
+
+To find the right number of seconds, time how long a pump takes to fill a glass, and start with less water than you think your plant needs.
+
+Then let cron, which runs commands at set times, start it for you. Open your crontab with `crontab -e` and add this line at the end. It waters at 8:00 every Monday and Thursday:
+
+```text
+0 8 * * 1,4 /home/<your-user>/venv/bin/python /home/<your-user>/water.py >> /home/<your-user>/water.log 2>&1
+```
+
+The five fields at the start are the minute, the hour, the day of the month, the month and the day of the week, so change them to water more or less often. Each run adds the Arduino's replies to `water.log`, so you can check that it watered.
+
+Before you leave, make sure the pot holds enough water for the whole time you're away.
+
+## Videos that helped
+
+- [DIY Raspberry Pi Arduino Plant Watering System](https://www.youtube.com/watch?v=DOaDnYj3vfI) by Caroline Dunn
+- [How to make Automatic Plant Watering System using Arduino UNO and Soil Sensor](https://www.youtube.com/watch?v=iwkE_HWU-6M) by Techie Lagan
+- [How to interface 5V 4 channel relay module with Arduino](https://www.youtube.com/watch?v=sWiflR1LzV8) by MYTECTUTOR
+- [Connecting a Relay Module to a Microcontroller](https://www.youtube.com/watch?v=FWvEEtrTGRQ) by Brad Henson
+- [Serial Communication between Raspberry Pi and Arduino](https://www.youtube.com/watch?v=jU_b8WBTUew) by Robotics Back-End

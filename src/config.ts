@@ -5,6 +5,6 @@ export const SITE_TITLE = 'Konstantinos Dalkafoukis';
 export const SITE_DESCRIPTION = 'Personal website, CV and blog of Konstantinos Dalkafoukis.';
 export const GENERATE_SLUG_FROM_TITLE = true
 export const TRANSITION_API = true
-// Projects are hidden for now: no menu link and no "Featured projects" on the home page.
-// To bring them back, set this to true and rename src/pages/_projects.astro to projects.astro.
-export const SHOW_PROJECTS = false
+// Shows the Projects menu link and "Featured projects" on the home page.
+// The projects themselves are the files in src/content/projects/.
+export const SHOW_PROJECTS = true

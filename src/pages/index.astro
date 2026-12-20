@@ -4,10 +4,12 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug"
 import { SHOW_PROJECTS } from "../config";
+import getProjects from "../lib/getProjects";
 
 const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const last_posts = posts.slice(0, 3);
+const projects = await getProjects();
 ---
 
 <BaseLayout sideBarActiveItemID="home">
@@ -20,7 +22,7 @@ const last_posts = posts.slice(0, 3);
         University of Athens (NTUA), and I'm currently pursuing a master's in
         Quantum Computing and Quantum Technologies at the Democritus University
         of Thrace (DUTH). I'm passionate about quantum computing, mathematics
-        and software engineering.
+        and software and hardware engineering.
       </p>
       <p class="mt-3">
         My second passion is business, and I've worked with large businesses as
@@ -42,28 +44,12 @@ const last_posts = posts.slice(0, 3);
           <h2 class="text-3xl w-full font-bold mb-2">Featured projects {"</>"}</h2>
         </div>
 
-        <HorizontalCard
-          title="Demo Project 1"
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-          url="#"
-          headingLevel={3}
-          badge="NEW"
-        />
-        <div class="divider my-0" />
-        <HorizontalCard
-          title="Demo Project 2"
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-          url="#"
-          headingLevel={3}
-        />
-        <div class="divider my-0" />
-        <HorizontalCard
-          title="Demo Project 3"
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-          url="#"
-          headingLevel={3}
-          badge="FOSS"
-        />
+        {projects.map((project) => (
+          <>
+            <HorizontalCard {...project} target="_self" headingLevel={3} />
+            <div class="divider my-0" />
+          </>
+        ))}
       </>
     )
   }

@@ -24,4 +24,21 @@ const blog = defineCollection({
   schema: blogSchema,
 });
 
-export const collections = { blog };
+// Projects: each file is a project page at /projects/<file name>/ and a card on
+// the Projects page (and in "Featured projects" on the home page).
+const projectSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  heroImage: z.string().optional(),
+  // Lower numbers are listed first; projects without one keep file-name order.
+  order: z.number().optional(),
+});
+
+export type ProjectSchema = z.infer<typeof projectSchema>;
+
+const projects = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/projects" }),
+  schema: projectSchema,
+});
+
+export const collections = { blog, projects };
