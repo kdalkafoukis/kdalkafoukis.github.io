@@ -2,6 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { SITE_TITLE } from '../config';
 
 export interface Props {
 	title: string;
@@ -14,6 +15,8 @@ export interface Props {
 const DEFAULT_IMAGE = '/social-card.jpg';
 const { title, description, image = DEFAULT_IMAGE, ogType = 'website' } = Astro.props;
 const isDefaultImage = image === DEFAULT_IMAGE;
+// GitHub Pages shows 404.html for every missing address, so it gets no canonical URL
+const isNotFoundPage = /^\/404\/?$/.test(Astro.url.pathname);
 const imageAlt = isDefaultImage
 	? 'Konstantinos Dalkafoukis, Software Engineer at Vortexa'
 	: title;
@@ -25,6 +28,10 @@ const imageAlt = isDefaultImage
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="generator" content={Astro.generator} />
+
+<!-- The page's preferred address for search engines, and the blog feed for feed readers -->
+{!isNotFoundPage && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('/rss.xml', Astro.site)} />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
