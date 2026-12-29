@@ -6,6 +6,8 @@ const items = [
   { id: "cv", href: "/cv", label: "CV" },
   { id: "blog", href: "/blog/", label: "Blog" },
   ...(SHOW_PROJECTS ? [{ id: "projects", href: "/projects", label: "Projects" }] : []),
+  { id: "contact", href: "mailto:kdalkafoukis@gmail.com", label: "Contact" },
+  { id: "about", href: "/about", label: "About" },
 ];
 ---
 
@@ -29,6 +31,5 @@ const items = [
         );
       })
     }
-    <li><a class="py-3 text-base" href="mailto:kdalkafoukis@gmail.com">Contact</a></li>
   </ul>
 </nav>
