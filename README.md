@@ -38,6 +38,11 @@ bun run preview  # preview the production build locally
 - **Link preview and icons** — `public/social-card.jpg` (1200×630) is the image
   shown when the site is shared; `public/favicon.svg` and
   `public/apple-touch-icon.png` are the browser-tab and home-screen icons.
+- **Analytics** — Cloudflare Web Analytics (no cookies). Its token is
+  `CLOUDFLARE_ANALYTICS_TOKEN` in `src/config.ts`, from the Cloudflare dashboard
+  under **Web Analytics → Manage site**; leave it empty to turn analytics off.
+  The script is added in `src/layouts/BaseLayout.astro`, only to the built site,
+  so `bun run dev` visits aren't counted.
 
 ## Writing a blog post
 
